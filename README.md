@@ -8,6 +8,39 @@ a consistent look.
 It works with any AI: coding agents that read `AGENTS.md` or Agent Skills, GitHub Copilot, chat
 UIs, and local LLMs.
 
+## Example
+
+You give the AI a prompt and some rough notes:
+
+> Write a ServiceNow KB article from these notes. Audience: end users. Type: how-to.
+>
+> *Password self-service reset. You must have enrolled in MFA first. Steps: open the portal, click
+> "Forgot password", enter your username, enter the code from your authenticator app, choose a new
+> password, sign in. At least 14 characters, no reuse of the last 10. If you never enrolled in MFA,
+> contact the service desk (I don't have the number). Account locks after 5 failed attempts and
+> unlocks after 30 minutes.*
+
+You get back one paste-ready HTML article with a title, a "how to use" box, a linked table of
+contents, numbered steps, tables and "Back to contents" links. Anything your notes didn't say, such
+as the portal URL and the phone number, shows as a visible `[ADD VALUE]` instead of an invented
+answer.
+
+- Full input: [examples/sample-notes.md](examples/sample-notes.md)
+- The resulting article: [examples/sample-article.html](examples/sample-article.html). Download it
+  and open it in a browser to see how it looks.
+
+## Quick start (any chat AI or local model, 3 steps)
+
+1. Open [dist/servicenow-kb-prompt.md](dist/servicenow-kb-prompt.md), click **Raw** (or the copy
+   button), and copy everything. Paste it into your AI as the system prompt, custom instructions, or
+   the first message.
+2. Send your topic or source notes, plus the audience (technician or end user) and the article type
+   (how-to, troubleshooting, FAQ, policy, release notes).
+3. Copy the HTML the AI returns (without the code fence) and paste it into the ServiceNow article's
+   source view. See [Publishing an article](#publishing-an-article).
+
+Using a coding agent or Copilot instead? See the next section.
+
 ## What's in this repo
 
 | Path | Purpose |
@@ -17,6 +50,8 @@ UIs, and local LLMs.
 | `.github/agents/KB Assistant.agent.md` | Thin GitHub Copilot custom-agent adapter. |
 | `.claude/skills/servicenow-kb-html` | Symlink to the skill for Claude Code. |
 | `dist/servicenow-kb-prompt.md` | The skill as one pasteable system prompt, for tools with no skills loader. |
+| `examples/` | A sample set of notes and the article they produce. |
+| `.github/workflows/check-dist.yml` | CI check that `dist/` matches the skill. |
 | `scripts/build-prompt.py` | Regenerates the `dist/` prompt from the skill (Python standard library only). |
 
 ## Use it in your tool
@@ -60,9 +95,23 @@ grep -nE 'class=|<style|<script|<link|src="http' kb-articles/your-article.html  
 
 ## Caveats
 
-ServiceNow sanitizer behavior and portal themes vary by version and configuration. Fragment links
+Tested on ServiceNow **Zurich**. Sanitizer behavior and portal themes vary by version and
+configuration. Fragment links
 (`href="#id"`) may be intercepted in classic Service Portal, so the Contents block is written to
 read as a plain outline on its own. Always preview in your instance.
+
+## Contributing
+
+Edit only `skills/servicenow-kb-html/SKILL.md`. Never edit `dist/servicenow-kb-prompt.md` by hand,
+because it is generated from the skill. After any change to `SKILL.md`, run:
+
+```sh
+python3 scripts/build-prompt.py
+```
+
+and commit the updated `dist/` file with your change. A GitHub Action
+(`.github/workflows/check-dist.yml`) rebuilds it on every push and pull request and fails if the
+committed copy is out of date.
 
 ## License
 
