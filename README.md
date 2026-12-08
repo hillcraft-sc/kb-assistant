@@ -26,8 +26,8 @@ as the portal URL and the phone number, shows as a visible `[ADD VALUE]` instead
 answer.
 
 - Full input: [examples/sample-notes.md](examples/sample-notes.md)
-- The resulting article: [examples/sample-article.html](examples/sample-article.html). Download it
-  and open it in a browser to see how it looks.
+- The resulting article: [see it rendered](https://hillcraft-sc.github.io/kb-maker/examples/sample-article.html)
+  ([source HTML](examples/sample-article.html)).
 
 ## Quick start (any chat AI or local model, 3 steps)
 
