@@ -14,6 +14,6 @@ jobs:
       - name: Fail if dist/ is out of date
         run: |
           git diff --exit-code -- dist/ || {
-            echo "dist/servicenow-kb-prompt.md is out of date. Run: python3 scripts/build-prompt.py and commit the result."
+            echo "dist/kb-assistant-prompt.md is out of date. Run: python3 scripts/build-prompt.py and commit the result."
             exit 1
           }

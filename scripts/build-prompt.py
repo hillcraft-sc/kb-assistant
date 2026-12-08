@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
-skill = (root / "skills/servicenow-kb-html/SKILL.md").read_text(encoding="utf-8")
+skill = (root / "skills/kb-assistant/SKILL.md").read_text(encoding="utf-8")
 body = re.sub(r"\A---\n.*?\n---\n", "", skill, count=1, flags=re.S).strip()
 
 header = (
@@ -13,7 +13,7 @@ header = (
     "whenever the user asks for a KB article. You cannot write files: reply with the HTML "
     "fragment in a single HTML code block, as the Delivery section describes.\n\n"
 )
-out = root / "dist/servicenow-kb-prompt.md"
+out = root / "dist/kb-assistant-prompt.md"
 out.parent.mkdir(exist_ok=True)
 out.write_text(header + body + "\n", encoding="utf-8")
 print(f"wrote {out.relative_to(root)} ({out.stat().st_size} bytes)")

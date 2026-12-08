@@ -6,7 +6,7 @@ as paste-ready HTML with inline CSS.
 When the user asks for a KB article (write, create, format, or convert something into a
 ServiceNow knowledge article):
 
-1. Read [skills/servicenow-kb-html/SKILL.md](skills/servicenow-kb-html/SKILL.md) in full before
+1. Read [skills/kb-assistant/SKILL.md](skills/kb-assistant/SKILL.md) in full before
    writing any HTML. Do not rely on memory of it.
 2. Follow it exactly. If the user's request conflicts with it, follow the standard unless the
    user explicitly overrides it, and say once which rule you are overriding.

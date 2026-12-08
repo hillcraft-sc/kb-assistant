@@ -1,5 +1,5 @@
 ---
-name: servicenow-kb-html
+name: kb-assistant
 description: Generate ServiceNow Knowledge Base articles as paste-ready HTML with inline CSS, on any topic. Use when the user asks to "write a KB article", "create a ServiceNow knowledge article", "turn this into a KB", "format this as an HTML knowledge article", or "generate KB HTML I can paste into the source view". Works from provided source material (tables, procedures, notes, specs) or from a topic description. Produces one self-contained HTML fragment that survives ServiceNow's HTML sanitizer with no post-editing.
 ---
 # ServiceNow KB Article Generator (HTML)

@@ -31,7 +31,7 @@ answer.
 
 ## Quick start (any chat AI or local model, 3 steps)
 
-1. Open [dist/servicenow-kb-prompt.md](dist/servicenow-kb-prompt.md), click **Raw** (or the copy
+1. Open [dist/kb-assistant-prompt.md](dist/kb-assistant-prompt.md), click **Raw** (or the copy
    button), and copy everything. Paste it into your AI as the system prompt, custom instructions, or
    the first message.
 2. Send your topic or source notes, plus the audience (technician or end user) and the article type
@@ -45,11 +45,11 @@ Using a coding agent or Copilot instead? See the next section.
 
 | Path | Purpose |
 |---|---|
-| `skills/servicenow-kb-html/SKILL.md` | The standard: workflow, hard output rules, structure, style tokens, snippets, self-check. This is the single source of truth. |
+| `skills/kb-assistant/SKILL.md` | The standard: workflow, hard output rules, structure, style tokens, snippets, self-check. This is the single source of truth. |
 | `AGENTS.md` | Short entry point for tools that read it (Copilot, Claude Code, Codex, Cursor and others). |
-| `.github/agents/KB Assistant.agent.md` | Thin GitHub Copilot custom-agent adapter. |
-| `.claude/skills/servicenow-kb-html` | Symlink to the skill for Claude Code. |
-| `dist/servicenow-kb-prompt.md` | The skill as one pasteable system prompt, for tools with no skills loader. |
+| `.github/agents/kb-assistant.agent.md` | Thin GitHub Copilot custom-agent adapter. |
+| `.claude/skills/kb-assistant` | Symlink to the skill for Claude Code. |
+| `dist/kb-assistant-prompt.md` | The skill as one pasteable system prompt, for tools with no skills loader. |
 | `examples/` | A sample set of notes and the article they produce. |
 | `.github/workflows/check-dist.yml` | CI check that `dist/` matches the skill. |
 | `scripts/build-prompt.py` | Regenerates the `dist/` prompt from the skill (Python standard library only). |
@@ -59,10 +59,10 @@ Using a coding agent or Copilot instead? See the next section.
 | Tool | How |
 |---|---|
 | Claude Code | Open the repo. The skill loads from `.claude/skills/`. Ask for a KB article. |
-| GitHub Copilot (VS Code) | Select the **servicenow-kb** custom agent in Chat. |
+| GitHub Copilot (VS Code) | Select the **kb-assistant** custom agent in Chat. |
 | Codex, Cursor, other `AGENTS.md` tools | Open the repo and ask. They read `AGENTS.md`, which points to the skill. |
-| Local LLM (Ollama, LM Studio, Open WebUI) | Use `dist/servicenow-kb-prompt.md` as the system prompt. Ollama: put it in a Modelfile `SYSTEM """..."""`. |
-| ChatGPT, Gemini, other chat UIs | Paste `dist/servicenow-kb-prompt.md` as the first message or custom instructions. |
+| Local LLM (Ollama, LM Studio, Open WebUI) | Use `dist/kb-assistant-prompt.md` as the system prompt. Ollama: put it in a Modelfile `SYSTEM """..."""`. |
+| ChatGPT, Gemini, other chat UIs | Paste `dist/kb-assistant-prompt.md` as the first message or custom instructions. |
 
 Tools that can write files save to `kb-articles/<kebab-title>.html`. Chat-only tools reply with
 the HTML in a single code block, so paste it without the fence.
@@ -102,7 +102,7 @@ read as a plain outline on its own. Always preview in your instance.
 
 ## Contributing
 
-Edit only `skills/servicenow-kb-html/SKILL.md`. Never edit `dist/servicenow-kb-prompt.md` by hand,
+Edit only `skills/kb-assistant/SKILL.md`. Never edit `dist/kb-assistant-prompt.md` by hand,
 because it is generated from the skill. After any change to `SKILL.md`, run:
 
 ```sh
