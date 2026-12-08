@@ -8,6 +8,13 @@ a consistent look.
 It works with any AI: coding agents that read `AGENTS.md` or Agent Skills, GitHub Copilot, chat
 UIs, and local LLMs.
 
+## Why this exists
+
+I wrote this to solve my own need: producing consistent KB articles in ServiceNow. What it really
+produces is a single block of HTML with all CSS inline, so it may also work for other service desk
+and knowledge base platforms that accept HTML in their article editors. I have only tested it on
+ServiceNow. See [Caveats](#caveats).
+
 ## Example
 
 You give the AI a prompt and some rough notes:
@@ -95,8 +102,12 @@ grep -nE 'class=|<style|<script|<link|src="http' kb-articles/your-article.html  
 
 ## Caveats
 
-Tested on ServiceNow **Zurich**. Sanitizer behavior and portal themes vary by version and
-configuration. Fragment links
+Tested on ServiceNow **Zurich**. Other HTML-based knowledge bases may work, but they are
+**untested**. If you try one, please open an issue to say what rendered and what didn't. Some rules
+in the skill (such as avoiding `<details>` and the anchor-link table of contents) exist because of
+ServiceNow's sanitizer and may not apply elsewhere.
+
+Sanitizer behavior and portal themes vary by version and configuration. Fragment links
 (`href="#id"`) may be intercepted in classic Service Portal, so the Contents block is written to
 read as a plain outline on its own. Always preview in your instance.
 
